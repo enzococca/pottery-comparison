@@ -122,9 +122,8 @@ CSV_FILE = "ceramica_metadata.csv"
 CONFIG_FILE = "config.json"
 
 # Authentication - Password hashes (SHA256)
-# Default admin password: admin2024
-ADMIN_HASH = os.environ.get('ADMIN_HASH', 'b8b8eb83374c0bf3b1c3224159f6119dbfff1b7ed6dfecdd80d4e8a895790a34')
-# Default viewer password: viewer2024
+# No default: if ADMIN_HASH is not set, the shared admin login is disabled.
+ADMIN_HASH = os.environ.get('ADMIN_HASH', '').strip().lower()
 
 # Session storage: {token: {'role': 'admin'|'viewer', 'created': timestamp}}
 SESSIONS = {}
@@ -1909,7 +1908,7 @@ def role_allows(min_role, current_role):
 
 def verify_credentials(password):
     """Bootstrap super-admin: verifica solo la password admin condivisa."""
-    if hash_password(password) == ADMIN_HASH:
+    if ADMIN_HASH and hash_password(password) == ADMIN_HASH:
         return 'admin'
     return None
 
@@ -9217,9 +9216,7 @@ def main():
 ║  Database: {persistence}                                             ║
 ║  DB Path: {db_location[:50]}                                         ║
 ║                                                                      ║
-║  Credentials:                                                        ║
-║    Admin:  admin2024   (full access)                                 ║
-║    Viewer: viewer2024  (read-only)                                   ║
+║  Admin login: {('enabled' if ADMIN_HASH else 'disabled (set ADMIN_HASH)'):<55}║
 ║                                                                      ║
 ║  API Endpoints (public):                                             ║
 ║    GET /api/v1/items      - All items                                ║

@@ -696,7 +696,7 @@ Per ora, con l'utente `test@example.com` ancora `pending`:
 curl -s -X POST localhost:8080/api/login -d '{"email":"test@example.com","password":"pw12345678"}'
 # atteso: 403 {"success": false, "error": "Account in attesa di approvazione", "status": "pending"}
 curl -s -X POST localhost:8080/api/login -d '{"password":"<ADMIN_PASSWORD>"}'
-# atteso: 200 {"success": true, "role": "admin"}  (default admin2024 se ADMIN_HASH non impostata)
+# atteso: 200 {"success": true, "role": "admin"}  (richiede ADMIN_HASH impostata)
 ```
 
 - [ ] **Step 4: Eseguire i test unit (nessuna regressione)**

@@ -135,6 +135,12 @@ def test_verify_credentials_admin_only(monkeypatch):
     assert viewer_app.verify_credentials("wrong") is None
 
 
+def test_admin_login_disabled_without_admin_hash(monkeypatch):
+    monkeypatch.setattr(viewer_app, "ADMIN_HASH", "")
+    assert viewer_app.verify_credentials("any-password") is None
+    assert viewer_app.verify_credentials("") is None
+
+
 def test_create_session_carries_user(monkeypatch):
     token = viewer_app.create_session("iscritto", user_id=42, email="x@example.com")
     sess = viewer_app.SESSIONS[token]

@@ -360,7 +360,7 @@ Expected: PASS (34: 15 preprocess + 13 auth + 6 annotations).
 
 - [ ] **Step 5: Verifica manuale (curl) — owner-scoping end-to-end**
 
-Avvia il server (`python viewer_app.py`, porta 8080; usa ./ceramica.db). Crea due iscritti approvati (registra → login admin `admin2024` → approva), poi:
+Avvia il server (`python viewer_app.py`, porta 8080; usa ./ceramica.db). Crea due iscritti approvati (registra → login admin con la password di `ADMIN_HASH` → approva), poi:
 
 ```bash
 # login utente A (cookie jar A), utente B (jar B) — entrambi approvati

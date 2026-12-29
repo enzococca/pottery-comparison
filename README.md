@@ -6,9 +6,14 @@ A unified web-based viewer and management system for archaeological ceramic coll
 
 **[View Demo on Railway](https://pottery-comparison.up.railway.app/)**
 
-**Credentials:**
-- **Admin**: `admin2024` (full access: edit, delete, rotate)
-- **Viewer**: `viewer2024` (browse and search only)
+**Access:** users register with their own account, which an admin must approve.
+
+The shared admin login is disabled unless the `ADMIN_HASH` environment variable
+is set to the SHA-256 hash of the admin password:
+
+```bash
+python -c "import getpass, hashlib; print(hashlib.sha256(getpass.getpass().encode()).hexdigest())"
+```
 
 ## Collections
 
